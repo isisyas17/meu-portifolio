@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Tarefas</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 350px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #667eea;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #667eea;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5563d6;
+      transform: scale(1.05);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      background: #f3f4ff;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #333;
+    }
+
+    .remover {
+      background: #ff5c7a;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .remover:hover {
+      background: #e04a66;
+    }
+
+    .vazia {
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>📝 Minha Lista</h1>
+
+    <div class="input-area">
+      <input id="tarefa" placeholder="Digite uma tarefa">
+      <button onclick="adicionar()">+</button>
+    </div>
+
+    <ul id="lista"></ul>
+    <p id="vazia" class="vazia">Nenhuma tarefa ainda</p>
+  </div>
+
+  <script>
+    function adicionar() {
+      let input = document.getElementById("tarefa");
+      let tarefa = input.value.trim();
+
+      if (tarefa === "") {
+        alert("Digite uma tarefa!");
+        return;
+      }
+
+      let li = document.createElement("li");
+
+      let span = document.createElement("span");
+      span.textContent = tarefa;
+
+      let btn = document.createElement("button");
+      btn.textContent = "X";
+      btn.className = "remover";
+
+      btn.onclick = function () {
+        li.remove();
+        verificarLista();
+      };
+
+      li.appendChild(span);
+      li.appendChild(btn);
+
+      document.getElementById("lista").appendChild(li);
+
+      input.value = "";
+      verificarLista();
+    }
+
+    function verificarLista() {
+      let lista = document.getElementById("lista");
+      let vazia = document.getElementById("vazia");
+
+      if (lista.children.length === 0) {
+        vazia.style.display = "block";
+      } else {
+        vazia.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
