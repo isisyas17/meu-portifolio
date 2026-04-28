@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Frases</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial;
+      text-align: center;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 300px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ff5c7a;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2 id="frase">Clique para ver uma frase</h2>
+    <button onclick="gerar()">Gerar frase</button>
+  </div>
+
+  <script>
+    const frases = [
+      "Você consegue!",
+      "Nunca desista!",
+      "Continue aprendendo!",
+      "Seu esforço vai valer a pena!",
+      "Confie no processo!"
+    ];
+
+    function gerar() {
+      let aleatoria = Math.floor(Math.random() * frases.length);
+      document.getElementById("frase").textContent = frases[aleatoria];
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contador</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #36d1dc, #5b86e5);
+      font-family: Arial;
+      color: white;
+      text-align: center;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.2);
+      padding: 30px;
+      border-radius: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: white;
+      color: black;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h1>Contador: <span id="contador">0</span></h1>
+    <button onclick="clicar()">Clique aqui</button>
+  </div>
+
+  <script>
+    let count = 0;
+
+    function clicar() {
+      count++;
+      document.getElementById("contador").textContent = count;
+    }
+  </script>
+</body>
+</html>
